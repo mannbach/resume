@@ -53,6 +53,9 @@
 ]{biblatex}
 \addbibresource{Publications.bib} % Adds the bibliography resource file 'Publications.bib' containing all the references.
 \AtEveryBibitem{\clearfield{issn}}
+\DefineBibliographyStrings{english}{prepublished={Preprint}}
+\AtEveryBibitem{\iffieldundef{eprint}{}{\clearfield{url}\clearfield{urlyear}}} % arXiv number already links the preprint
+\DeclareFieldFormat[online]{title}{#1} % print preprint titles like article titles, followed by a period
 
 % (Removed sourcemap — name highlighting is handled at typesetting time below.)
 
@@ -75,7 +78,7 @@
 
 % Use icons, if you want.
 % All available icons: http://mirrors.ibiblio.org/CTAN/fonts/fontawesome5/doc/fontawesome5.pdf
-\usepackage{fontawesome5}
+\usepackage{fontawesome6}
 
 % Allows font justification control (needed for clean pub-list formatting)
 \usepackage{ragged2e}
@@ -134,32 +137,44 @@
   {\mkbibbold{#1}}{#1}%
 }
 
+% Section headings in normal font size (article default is \Large)
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}%
+  {1.3ex \@plus.2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\LTpre}{0pt} % no extra space between a heading and the table below it
+\newcommand{\entryskip}{\rule{0pt}{1.4em}} % taller first line: space between table entries
+
 \begin{document}
 \include{colors.tex} % Load custom colors from colors file
 
 \begin{center}
-  \Large\textbf{Jan Bachmann}\normalsize
+  \Large\textbf{Jan Bachmann}, Ph.D.\normalsize
 
-  \vspace{1em}
+  \vspace{1.5em}
 
   \begin{tabular}{ccccc}
     \faAt~\href{mailto:jan@mannbach.de}{jan@mannbach.de} &
     \faGlobe~\href{https://mannbach.de}{mannbach.de} &
-    \faGoogle~\href{https://scholar.google.de/citations?user=NkxVbcUAAAAJ&hl=de}{Jan Bachmann} &
+    \faGoogleScholar~\href{https://scholar.google.de/citations?user=NkxVbcUAAAAJ&hl=de}{Jan Bachmann} &
     \faGithub~\href{https://github.com/mannbach}{mannbach} &
     % \faOrcid~\href{https://orcid.org/0000-0002-6153-4714}{0000-0002-6153-4714}
     % Skills: \faPython~\faDocker
   \end{tabular}
 \end{center}
+\vspace{0.5em}
 
 % \vspace{1em}
 % \begin{center}
   \begin{tabular}{ll}
     \emph{Research Interests} & Science of Science, Computational Social Science, Complex Systems\\
-    \emph{Programming} &Python, SQL, Docker, Web Development, Continuous Integration\\
-    \emph{Languages} &German (native), English (fluent)
+    \emph{Programming} & Python, SQL, Docker, Web Development, Continuous Integration\\
+    \emph{Languages} & German (native), English (fluent)
   \end{tabular}
 % \end{center}
+\par\vspace{\LTpost} % same gap as below the longtables before the next heading
 
 %
 % Ensure right side margin is not surpassed by bibliography and the right margin is aligned throughout
@@ -167,20 +182,25 @@
 %
 % These \pdfbookmark lines create bookmarks in the exported PDF document that display in the left pane.
 % Value in [] sets the indentation level of the bookmark
-\pdfbookmark[1]{Research Experience}{}
-\section*{Academia}
-\label{academia}
-\input{education.tex}
-\pdfbookmark[1]{Academia}{academia}
 
-\subsection*{Awards}
-\pdfbookmark[1]{Awards}{awards}
+\section*{Education}
+\pdfbookmark[1]{Education}{education}
+\label{education}
+\input{education.tex}
+
+\section*{Professional Experience}
+\pdfbookmark[1]{Professional Experience}{exp_prof}
+\label{exp_prof}
+\input{exp_other.tex}
+
+\section*{Fellowships}
+\pdfbookmark[1]{Fellowships}{awards}
 \label{awards}
 \input{awards.tex}
 
 
 \pdfbookmark[1]{Publications}{pubs}
-\subsection*{Publications}
+\section*{Publications}
 \label{pubs}
 \normalsize
 \nocite{*} % Ensures uncited items are included
@@ -190,47 +210,41 @@
     resetnumbers=true, % Start item counter from zero
 ]
 
-\pdfbookmark[2]{Tools}{tools}
-\subsection*{Tools}
+\pdfbookmark[1]{Software}{tools}
+\section*{Software}
 %
 \begin{itemize}
     \item \textbf{NetIn} (~\href{https://pypi.org/project/netin/}{\faPython}
         \hspace{0.5em}\href{https://github.com/CSHVienna/NetworkInequalities}{\faGithub}
-        \hspace{0.5em}\href{https://cshvienna.github.io/NetworkInequalities/}{\faFile*[regular]}~)
-        : A Python package for the analysis of network inequalities.
+        \hspace{0.5em}\href{https://cshvienna.github.io/NetworkInequalities/}{\faFile}~):
+        A Python package for the analysis of network inequalities.
 
 \end{itemize}
+\vspace{4pt} % match the gap that longtables leave before the next heading
 
-\pdfbookmark[2]{Talks}{talks}
-\subsection*{Talks \& Posters}
-\begin{longtable}[l]{@{}p{.15\textwidth} p{0.85\textwidth}}
-  04.2026     & Talk at In\_equality Conference, Konstanz, Germany on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  07.2025     & Poster at International Conference on Computational Social Science (IC$^2$S$^2$)\\
-              & in Norrk\"oping, Sweden on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  08.2024     & Visualizing Complexity Science Workshop; Vienna, Austria\\
-  03.2024     & Talk at DPG Spring Convention, Berlin, Germany on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  09.2023     & Talk at Symposium on Scientific Elites, Copenhagen, Denmark on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  07.2023     & Talk at International Conference on Computational Social Science (IC$^2$S$^2$)\\
-              & in Copenhagen, Denmark on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  10.2022     & Talk at Conference on Complex Systems (CCS), Palma de Mallorca, Spain on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
+\pdfbookmark[1]{Talks \& Posters}{talks}
+\section*{Talks \& Posters}
+\begin{longtable}[l]{@{}p{.13\textwidth} p{0.87\textwidth}}
+  04.2026     & Talk at In\_equality Conference, Konstanz, on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
+  07.2025     & Poster at International Conference on Computational Social Science (IC$^2$S$^2$), Norrk\"oping, on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
+  08.2024     & Visualizing Complexity Science Workshop, Vienna\\
+  03.2024     & Talk at DPG Spring Convention, Berlin, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  09.2023     & Talk at Symposium on Scientific Elites, Copenhagen, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  07.2023     & Talk at International Conference on Computational Social Science (IC$^2$S$^2$), Copenhagen, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  10.2022     & Talk at Conference on Complex Systems (CCS), Palma de Mallorca, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
 \end{longtable}
 
-\pdfbookmark[2]{Hosting}{hosting}
-\subsection*{Hosting}
+\pdfbookmark[1]{Organized Events}{hosting}
+\section*{Organized Events}
 \label{organizing}
 % \newrefcontext[labelprefix=D] \printbibliography[type=misc,heading=none,resetnumbers=true,keyword=D]
-\begin{longtable}[l]{@{}p{.15\textwidth} p{0.85\textwidth}}
+\begin{longtable}[l]{@{}p{.13\textwidth} p{0.87\textwidth}}
   09.2024     & \href{https://sites.google.com/view/snma-tutorial/2024}{Synthetic Network Data} tutorial at ECML PKDD\\
-  07.2023     & \href{https://sites.google.com/view/netin-satellite-2023/home}{Network Inequality} satellite at NetSci 2023\\
+  07.2023     & \href{https://sites.google.com/view/netin-satellite-2023/home}{Network Inequality} satellite workshop at NetSci 2023\\
 \end{longtable}
 
-\pdfbookmark[1]{Academic Services}{services}
+\pdfbookmark[1]{Teaching}{services}
 \input{service.tex}
-
-\pdfbookmark[2]{Professional Experience}{exp_prof}
-\subsection*{Industry Experience}
-\label{exp_other}
-\input{exp_other.tex}
 
 
 % Pretty ending with the date last updated
