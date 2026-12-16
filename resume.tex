@@ -53,7 +53,7 @@
 ]{biblatex}
 \addbibresource{Publications.bib} % Adds the bibliography resource file 'Publications.bib' containing all the references.
 \AtEveryBibitem{\clearfield{issn}}
-\DefineBibliographyStrings{english}{prepublished={Preprint}}
+\DefineBibliographyStrings{ngerman}{prepublished={Preprint}}
 \AtEveryBibitem{\iffieldundef{eprint}{}{\clearfield{url}\clearfield{urlyear}}} % arXiv number already links the preprint
 \DeclareFieldFormat[online]{title}{#1} % print preprint titles like article titles, followed by a period
 
@@ -90,6 +90,8 @@
 \usepackage{kpfonts} % More professional font
 % \usepackage[default]{sourcecodepro} % Code-like font
 \usepackage[T1]{fontenc}
+\usepackage{csquotes}
+\usepackage[ngerman]{babel}
 
 % https://ctan.fisiquimicamente.com/fonts/academicons/academicons.pdf
 % \usepackage{academicons}
@@ -105,7 +107,7 @@
     urlcolor=mediumslateblue,     % Color of URL links
     anchorcolor=mediumslateblue,  % Color of anchors
     citecolor=mediumslateblue,    % Color of citations
-    pdftitle={Resum\'e Jan Bachmann},    % Title of the PDF
+    pdftitle={Lebenslauf Jan Bachmann},    % Title of the PDF
     pdfauthor={Jan Bachmann}, % Author of the PDF
     bookmarksopen=true,      % Open bookmarks panel at start
 }
@@ -151,7 +153,7 @@
 \include{colors.tex} % Load custom colors from colors file
 
 \begin{center}
-  \Large\textbf{Jan Bachmann}, Ph.D.\normalsize
+  \Large Dr.~rer.~nat. \textbf{Jan Bachmann}\normalsize
 
   \vspace{1.5em}
 
@@ -169,9 +171,9 @@
 % \vspace{1em}
 % \begin{center}
   \begin{tabular}{ll}
-    \emph{Research Interests} & Science of Science, Computational Social Science, Complex Systems\\
-    \emph{Programming} & Python, SQL, Docker, Web Development, Continuous Integration\\
-    \emph{Languages} & German (native), English (fluent)
+    \emph{Forschung} & Science of Science, Computational Social Science, Komplexe Systeme\\
+    \emph{Programmierung} & Python, SQL, Docker, Webentwicklung, Continuous Integration\\
+    \emph{Sprachen} & Deutsch (Muttersprache), Englisch (fließend)
   \end{tabular}
 % \end{center}
 \par\vspace{\LTpost} % same gap as below the longtables before the next heading
@@ -183,24 +185,24 @@
 % These \pdfbookmark lines create bookmarks in the exported PDF document that display in the left pane.
 % Value in [] sets the indentation level of the bookmark
 
-\section*{Education}
-\pdfbookmark[1]{Education}{education}
+\section*{Ausbildung}
+\pdfbookmark[1]{Ausbildung}{education}
 \label{education}
 \input{education.tex}
 
-\section*{Professional Experience}
-\pdfbookmark[1]{Professional Experience}{exp_prof}
+\section*{Berufserfahrung}
+\pdfbookmark[1]{Berufserfahrung}{exp_prof}
 \label{exp_prof}
 \input{exp_other.tex}
 
-\section*{Fellowships}
-\pdfbookmark[1]{Fellowships}{awards}
+\section*{Stipendien}
+\pdfbookmark[1]{Stipendien}{awards}
 \label{awards}
 \input{awards.tex}
 
 
-\pdfbookmark[1]{Publications}{pubs}
-\section*{Publications}
+\pdfbookmark[1]{Publikationen}{pubs}
+\section*{Publikationen}
 \label{pubs}
 \normalsize
 \nocite{*} % Ensures uncited items are included
@@ -217,33 +219,33 @@
     \item \textbf{NetIn} (~\href{https://pypi.org/project/netin/}{\faPython}
         \hspace{0.5em}\href{https://github.com/CSHVienna/NetworkInequalities}{\faGithub}
         \hspace{0.5em}\href{https://cshvienna.github.io/NetworkInequalities/}{\faFile}~):
-        A Python package for the analysis of network inequalities.
+        Python-Paket zur Analyse von Ungleichheiten in Netzwerken.
 
 \end{itemize}
 \vspace{4pt} % match the gap that longtables leave before the next heading
 
-\pdfbookmark[1]{Talks \& Posters}{talks}
-\section*{Talks \& Posters}
+\pdfbookmark[1]{Kommunikation}{talks}
+\section*{Kommunikation}
 \begin{longtable}[l]{@{}p{.13\textwidth} p{0.87\textwidth}}
-  04.2026     & Talk at In\_equality Conference, Konstanz, on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  07.2025     & Poster at International Conference on Computational Social Science (IC$^2$S$^2$), Norrk\"oping, on~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  08.2024     & Visualizing Complexity Science Workshop, Vienna\\
-  03.2024     & Talk at DPG Spring Convention, Berlin, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  09.2023     & Talk at Symposium on Scientific Elites, Copenhagen, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  07.2023     & Talk at International Conference on Computational Social Science (IC$^2$S$^2$), Copenhagen, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  10.2022     & Talk at Conference on Complex Systems (CCS), Palma de Mallorca, on~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
+  04.2026     & Vortrag bei der In\_equality Conference, Konstanz, zu~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
+  07.2025     & Poster bei der International Conference on Computational Social Science (IC$^2$S$^2$), Norrk\"oping, zu~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
+  08.2024     & Visualizing Complexity Science Workshop, Wien\\
+  03.2024     & Vortrag bei der DPG-Frühjahrstagung, Berlin, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  09.2023     & Vortrag beim Symposium on Scientific Elites, Kopenhagen, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  07.2023     & Vortrag bei der International Conference on Computational Social Science (IC$^2$S$^2$), Kopenhagen, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  10.2022     & Vortrag bei der Conference on Complex Systems (CCS), Palma de Mallorca, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
 \end{longtable}
 
-\pdfbookmark[1]{Organized Events}{hosting}
-\section*{Organized Events}
+\pdfbookmark[1]{Organisierte Veranstaltungen}{hosting}
+\section*{Organisierte Veranstaltungen}
 \label{organizing}
 % \newrefcontext[labelprefix=D] \printbibliography[type=misc,heading=none,resetnumbers=true,keyword=D]
 \begin{longtable}[l]{@{}p{.13\textwidth} p{0.87\textwidth}}
-  09.2024     & \href{https://sites.google.com/view/snma-tutorial/2024}{Synthetic Network Data} tutorial at ECML PKDD\\
-  07.2023     & \href{https://sites.google.com/view/netin-satellite-2023/home}{Network Inequality} satellite workshop at NetSci 2023\\
+  09.2024     & Tutorial \href{https://sites.google.com/view/snma-tutorial/2024}{Synthetic Network Data} bei ECML PKDD\\
+  07.2023     & Satellite-Workshop \href{https://sites.google.com/view/netin-satellite-2023/home}{Network Inequality} bei NetSci 2023\\
 \end{longtable}
 
-\pdfbookmark[1]{Teaching}{services}
+\pdfbookmark[1]{Lehre}{services}
 \input{service.tex}
 
 
