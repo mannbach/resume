@@ -150,6 +150,16 @@
 \newcommand{\entryskip}{\rule{0pt}{1.4em}} % taller first line: space between table entries
 
 \begin{document}
+% Fix the numbering of the publication list, independent of where each paper is cited
+\nocite{
+    bachmann.etal_cumulativeadvantagebrokerage_2026,
+    bachmann.etal_networkinequalitypreferential_2026,
+    bachmann.etal_howlargeshould_2026,
+    she.etal_genderdifferencescollaboration_2025,
+    neuhauser.etal_improvingvisibilityminorities_2023,
+    she.etal_academiccollaborationsmovements_2026,
+    zappala.etal_genderdisparitiesdissemination_2024,
+    schumacher.etal_effectsrandomnessstability_2020}
 \include{colors.tex} % Load custom colors from colors file
 
 \begin{center}
@@ -170,9 +180,9 @@
 
 % \vspace{1em}
 % \begin{center}
-  \begin{tabular}{ll}
-    \emph{Forschung} & Science of Science, Computational Social Science, Komplexe Systeme\\
-    \emph{Programmierung} & Python, SQL, Docker, Webentwicklung, Continuous Integration\\
+  \begin{tabular}{lp{0.7\textwidth}}
+    \emph{Forschung} & Agentenbasierte und statistische Modellierung, Komplexe Systeme, Computational Social Science\\
+    \emph{Softwareentwicklung} & Python, SQL, Docker, Webentwicklung, Continuous Integration\\
     \emph{Sprachen} & Deutsch (Muttersprache), Englisch (fließend)
   \end{tabular}
 % \end{center}
@@ -218,8 +228,8 @@
 \begin{itemize}
     \item \textbf{NetIn} (~\href{https://pypi.org/project/netin/}{\faPython}
         \hspace{0.5em}\href{https://github.com/CSHVienna/NetworkInequalities}{\faGithub}
-        \hspace{0.5em}\href{https://cshvienna.github.io/NetworkInequalities/}{\faFile}~):
-        Python-Paket zur Analyse von Ungleichheiten in Netzwerken.
+        \hspace{0.5em}\href{https://cshvienna.github.io/NetworkInequalities/}{\faFile}~)
+        Mitentwickler eines Python-Pakets zur Simulation von Netzwerkmodellen.
 
 \end{itemize}
 \vspace{4pt} % match the gap that longtables leave before the next heading
@@ -228,12 +238,11 @@
 \section*{Kommunikation}
 \begin{longtable}[l]{@{}p{.13\textwidth} p{0.87\textwidth}}
   04.2026     & Vortrag bei der In\_equality Conference, Konstanz, zu~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  07.2025     & Poster bei der International Conference on Computational Social Science (IC$^2$S$^2$), Norrk\"oping, zu~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
-  08.2024     & Visualizing Complexity Science Workshop, Wien\\
+  07.2025     & Poster bei IC$^2$S$^2$, Norrk\"oping, zu~\cite{bachmann.etal_networkinequalitypreferential_2026}\\
   03.2024     & Vortrag bei der DPG-Frühjahrstagung, Berlin, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
   09.2023     & Vortrag beim Symposium on Scientific Elites, Kopenhagen, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  07.2023     & Vortrag bei der International Conference on Computational Social Science (IC$^2$S$^2$), Kopenhagen, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
-  10.2022     & Vortrag bei der Conference on Complex Systems (CCS), Palma de Mallorca, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
+  07.2023     & Vortrag bei IC$^2$S$^2$, Kopenhagen, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}\\
+  10.2022     & Vortrag bei der Conference on Complex Systems (CCS), Palma, zu~\cite{bachmann.etal_cumulativeadvantagebrokerage_2026}
 \end{longtable}
 
 \pdfbookmark[1]{Organisierte Veranstaltungen}{hosting}
